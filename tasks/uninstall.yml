@@ -42,6 +42,7 @@
               {{ excalidraw_room_container_network }}
           register: excalidraw_room_network_deletion_result
           changed_when: excalidraw_room_container_network in excalidraw_room_network_deletion_result.stdout
+          failed_when: excalidraw_room_network_deletion_result.rc != 0 and 'not found' not in excalidraw_room_network_deletion_result.stderr
 
     - name: Ensure Excalidraw collaboration server path does not exist
       ansible.builtin.file:
