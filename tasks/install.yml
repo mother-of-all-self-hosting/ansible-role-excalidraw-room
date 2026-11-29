@@ -126,7 +126,7 @@
         name: "{{ excalidraw_room_container_network }}"
         driver: bridge
         driver_options: "{{ devture_systemd_docker_base_container_networks_driver_options }}"
-      register: excalidraw_room_network_creation_result
+      register: excalidraw_room_network_creation_result_ansible_module
 
     - name: Ensure Excalidraw collaboration server container network is created via ansible.builtin.command
       when: devture_systemd_docker_base_container_network_creation_method == 'command'
@@ -136,9 +136,9 @@
           {% if devture_systemd_docker_base_ipv6_enabled %}--ipv6{% endif %}
           {{ devture_systemd_docker_base_container_networks_driver_options_string }}
           {{ excalidraw_room_container_network }}
-      register: excalidraw_room_network_creation_result
-      changed_when: excalidraw_room_network_creation_result.rc == 0
-      failed_when: excalidraw_room_network_creation_result.rc != 0 and 'already exists' not in excalidraw_room_network_creation_result.stderr
+      register: excalidraw_room_network_creation_result_command
+      changed_when: excalidraw_room_network_creation_result_command.rc == 0
+      failed_when: excalidraw_room_network_creation_result_command.rc != 0 and 'already exists' not in excalidraw_room_network_creation_result_command.stderr
 
 - name: Ensure Excalidraw collaboration server systemd service is present
   ansible.builtin.template:
