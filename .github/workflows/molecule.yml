@@ -53,6 +53,7 @@ jobs:
           # scenario runs unconditionally, as the only thing that watches for
           # upstream breaking the build.
           - default-selfbuild
+          - default-stale-container
       fail-fast: false
 
     env:

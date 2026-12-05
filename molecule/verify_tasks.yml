@@ -125,7 +125,7 @@
     that:
       - "'PORT=' ~ excalidraw_room_container_http_port | string in excalidraw_room_molecule_env"
       - "'CORS_ORIGIN=' ~ excalidraw_room_environment_variables_cors_origin in excalidraw_room_molecule_env"
-      - "'TZ=' ~ excalidraw_room_defaults.excalidraw_room_environment_variables_tz in excalidraw_room_molecule_env"
+      - "'TZ=' ~ excalidraw_room_expected_timezone in excalidraw_room_molecule_env"
     fail_msg: "The container's environment is {{ excalidraw_room_molecule_env }}"
     success_msg: "The container's environment carries the PORT, CORS_ORIGIN and TZ values templates/env.j2 renders"
 

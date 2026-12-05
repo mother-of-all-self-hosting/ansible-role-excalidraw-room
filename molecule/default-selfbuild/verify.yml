@@ -21,6 +21,7 @@
   gather_facts: false
 
   vars:
+    excalidraw_room_expected_timezone: Asia/Tokyo
     excalidraw_room_verify_units:
       - excalidraw-room.service
 
