@@ -125,4 +125,4 @@
 - name: Run the default scenario's Excalidraw collaboration server verification after the restart
   ansible.builtin.import_playbook: ../default/verify.yml
   vars:
-    excalidraw_room_expected_timezone: Europe/Sofia
+    excalidraw_room_verify_timezone: Europe/Sofia
